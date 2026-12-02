@@ -53,3 +53,89 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .nb{flex:1;background:none;border:none;color:#64748b;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nb.act{color:#38bdf8}
 </style></head><body>
+<div id="s-wal" class="scr act">
+<div class="hdr">
+<div class="u-left"><div class="ava" id="ava">Z</div><div><div class="uname"><span id="uname">ZusPlayer</span><span class="v-chk">✓</span><span id="curEm" class="anim-st" onclick="go('acc')">🔥</span></div><div class="lg-row" id="bdg">👑 Iron League</div><div class="lvl-mini"><span>Lv. <b id="lvl" style="color:#fff">1</b></span><div class="bar"><div id="xpf" class="fill"></div></div><span><b id="lvl2">1</b>/50</span></div></div></div>
+<div class="bal-right"><div><div class="bal-num">$ <span id="bal">0.0000</span></div><div id="bst" style="display:none;font-size:10px;color:#facc15;font-weight:800">⚡ ×2: <span id="btm">05:00</span></div></div><div class="w-ico">👛</div></div>
+</div>
+
+<div class="q-acts">
+<button class="q-btn" onclick="go('farm')"><span style="font-size:18px">🚀</span>Фарм</button>
+<button class="q-btn" onclick="go('box')"><span style="font-size:18px">🧰</span>Бокс</button>
+<button class="q-btn" onclick="buyX2()"><span style="font-size:18px">⚡</span>Буст ×2</button>
+<button class="q-btn" onclick="go('tasks')"><span style="font-size:18px">🎟</span>Промокод</button>
+</div>
+
+<div class="slider" onclick="nextSlide()">
+<img src="img/1.png" class="slide act"><img src="img/2.png" class="slide"><img src="img/3.png" class="slide"><img src="img/4.png" class="slide"><img src="img/5.png" class="slide">
+<div class="dots"><div class="dot act"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+<div class="sec-h"><span>📊 Мои активы (живой курс)</span><span style="font-size:11px;color:#38bdf8" onclick="go('box')">Инвентарь ›</span></div>
+<div class="grid3" id="assets"></div>
+
+<div class="box-card">
+<div style="font-size:32px">🧰</div>
+<div style="flex:1"><div style="font-size:13px;font-weight:900">Крипто-Бокс</div><div style="font-size:10px;color:#cbd5e1">Выпадает от 1 до 5 монет!</div><div style="font-size:9px;color:#94a3b8;margin-top:2px">⚪ Обычные 🔵 Редкие 🟣 Эпик 🟡 Легенда</div></div>
+<button id="boxb" class="tap-go" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)" onclick="openBox()">Открыть</button>
+</div>
+
+<div class="bot-grid">
+<div class="mini-card" onclick="go('acc')"><div style="font-size:11px;color:#94a3b8">👑 Лига</div><div style="font-size:13px;font-weight:900;color:#38bdf8" id="lgCard">Iron League</div><div style="font-size:10px;color:#64748b" id="lgSub">(ур. 1 – 9) • 🐋</div></div>
+<div class="mini-card" onclick="go('tasks')"><div style="font-size:11px;color:#93c5fd">👥 Пригласи друзей (<span id="refCnt">0</span>/3)</div><div style="font-size:13px;font-weight:900;color:#facc15">+5.00 $ за друга</div><div style="font-size:10px;color:#64748b">Получить ссылку ›</div></div>
+</div>
+</div>
+
+<div id="s-farm" class="scr" style="justify-content:space-between;align-items:center;text-align:center;padding:16px">
+<div><div style="font-size:20px;font-weight:900">Фарм 🚀</div><div style="font-size:12px;color:#94a3b8;margin-top:4px">Награда за тап: <b style="color:#4ade80">+$ <span id="pwr">0.0001</span></b> • +1 XP за 3 тапа</div><div style="font-size:28px;font-weight:900;color:#facc15;margin-top:8px">$ <span id="balFarm">0.0000</span></div></div>
+<div class="usdt-3d" onclick="doTap(event)"><svg viewBox="0 0 100 100" style="width:140px;height:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path fill="#fff" d="M56 54v-.3c-.3 0-2.2.3-6 .3-3.1 0-5.3-.3-6-.3v.3c-11.2-.6-19.6-2.5-19.6-5 0-2.5 8.4-4.4 19.6-5v7.8c1 0 3.1.3 6 .3 3.4 0 5.3-.3 6-.3V44c11.2.6 19.6 2.5 19.6 5 0 2.5-8.4 4.4-19.6 5zm0-11v-6.8h16V25H28v11.2h16V43c-12.8.6-22.4 3.1-22.4 6.2s9.6 5.6 22.4 6.2V78h12V55.4c12.8-.6 22.4-3.1 22.4-6.2s-9.6-5.6-22.4-6.2z"/></svg></div>
+<div style="width:100%;max-width:340px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:#94a3b8">⚡ Энергия дня</span><span style="color:#4ade80;font-weight:800"><span id="tl">2000</span> / 2000</span></div><div class="bar" style="width:100%;height:8px"><div id="ef" class="fill" style="width:100%"></div></div></div>
+</div>
+
+<div id="s-box" class="scr">
+<div class="sec-h"><span>🎒 Инвентарь монет (<span id="icnt">0</span>)</span><button id="bstb" class="tap-go" onclick="buyX2()">Купить ×2 (3 шт)</button></div>
+<div id="ilist" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
+<div id="s-wal" class="scr act">
+<div class="hdr">
+<div class="u-left"><div class="ava" id="ava">Z</div><div><div class="uname"><span id="uname">ZusPlayer</span><span class="v-chk">✓</span><span id="curEm" class="anim-st" onclick="go('acc')">🔥</span></div><div class="lg-row" id="bdg">👑 Iron League</div><div class="lvl-mini"><span>Lv. <b id="lvl" style="color:#fff">1</b></span><div class="bar"><div id="xpf" class="fill"></div></div><span><b id="lvl2">1</b>/50</span></div></div></div>
+<div class="bal-right"><div><div class="bal-num">$ <span id="bal">0.0000</span></div><div id="bst" style="display:none;font-size:10px;color:#facc15;font-weight:800">⚡ ×2: <span id="btm">05:00</span></div></div><div class="w-ico">👛</div></div>
+</div>
+
+<div class="q-acts">
+<button class="q-btn" onclick="go('farm')"><span style="font-size:18px">🚀</span>Фарм</button>
+<button class="q-btn" onclick="go('box')"><span style="font-size:18px">🧰</span>Бокс</button>
+<button class="q-btn" onclick="buyX2()"><span style="font-size:18px">⚡</span>Буст ×2</button>
+<button class="q-btn" onclick="go('tasks')"><span style="font-size:18px">🎟</span>Промокод</button>
+</div>
+
+<div class="slider" onclick="nextSlide()">
+<img src="img/1.png" class="slide act"><img src="img/2.png" class="slide"><img src="img/3.png" class="slide"><img src="img/4.png" class="slide"><img src="img/5.png" class="slide">
+<div class="dots"><div class="dot act"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+<div class="sec-h"><span>📊 Мои активы (живой курс)</span><span style="font-size:11px;color:#38bdf8" onclick="go('box')">Инвентарь ›</span></div>
+<div class="grid3" id="assets"></div>
+
+<div class="box-card">
+<div style="font-size:32px">🧰</div>
+<div style="flex:1"><div style="font-size:13px;font-weight:900">Крипто-Бокс</div><div style="font-size:10px;color:#cbd5e1">Выпадает от 1 до 5 монет!</div><div style="font-size:9px;color:#94a3b8;margin-top:2px">⚪ Обычные 🔵 Редкие 🟣 Эпик 🟡 Легенда</div></div>
+<button id="boxb" class="tap-go" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)" onclick="openBox()">Открыть</button>
+</div>
+
+<div class="bot-grid">
+<div class="mini-card" onclick="go('acc')"><div style="font-size:11px;color:#94a3b8">👑 Лига</div><div style="font-size:13px;font-weight:900;color:#38bdf8" id="lgCard">Iron League</div><div style="font-size:10px;color:#64748b" id="lgSub">(ур. 1 – 9) • 🐋</div></div>
+<div class="mini-card" onclick="go('tasks')"><div style="font-size:11px;color:#93c5fd">👥 Пригласи друзей (<span id="refCnt">0</span>/3)</div><div style="font-size:13px;font-weight:900;color:#facc15">+5.00 $ за друга</div><div style="font-size:10px;color:#64748b">Получить ссылку ›</div></div>
+</div>
+</div>
+
+<div id="s-farm" class="scr" style="justify-content:space-between;align-items:center;text-align:center;padding:16px">
+<div><div style="font-size:20px;font-weight:900">Фарм 🚀</div><div style="font-size:12px;color:#94a3b8;margin-top:4px">Награда за тап: <b style="color:#4ade80">+$ <span id="pwr">0.0001</span></b> • +1 XP за 3 тапа</div><div style="font-size:28px;font-weight:900;color:#facc15;margin-top:8px">$ <span id="balFarm">0.0000</span></div></div>
+<div class="usdt-3d" onclick="doTap(event)"><svg viewBox="0 0 100 100" style="width:140px;height:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path fill="#fff" d="M56 54v-.3c-.3 0-2.2.3-6 .3-3.1 0-5.3-.3-6-.3v.3c-11.2-.6-19.6-2.5-19.6-5 0-2.5 8.4-4.4 19.6-5v7.8c1 0 3.1.3 6 .3 3.4 0 5.3-.3 6-.3V44c11.2.6 19.6 2.5 19.6 5 0 2.5-8.4 4.4-19.6 5zm0-11v-6.8h16V25H28v11.2h16V43c-12.8.6-22.4 3.1-22.4 6.2s9.6 5.6 22.4 6.2V78h12V55.4c12.8-.6 22.4-3.1 22.4-6.2s-9.6-5.6-22.4-6.2z"/></svg></div>
+<div style="width:100%;max-width:340px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:#94a3b8">⚡ Энергия дня</span><span style="color:#4ade80;font-weight:800"><span id="tl">2000</span> / 2000</span></div><div class="bar" style="width:100%;height:8px"><div id="ef" class="fill" style="width:100%"></div></div></div>
+</div>
+
+<div id="s-box" class="scr">
+<div class="sec-h"><span>🎒 Инвентарь монет (<span id="icnt">0</span>)</span><button id="bstb" class="tap-go" onclick="buyX2()">Купить ×2 (3 шт)</button></div>
+<div id="ilist" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
