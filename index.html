@@ -86,56 +86,93 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </div>
 </div>
 
-<div id="s-farm" class="scr" style="justify-content:space-between;align-items:center;text-align:center;padding:16px">
-<div><div style="font-size:20px;font-weight:900">Фарм 🚀</div><div style="font-size:12px;color:#94a3b8;margin-top:4px">Награда за тап: <b style="color:#4ade80">+$ <span id="pwr">0.0001</span></b> • +1 XP за 3 тапа</div><div style="font-size:28px;font-weight:900;color:#facc15;margin-top:8px">$ <span id="balFarm">0.0000</span></div></div>
-<div class="usdt-3d" onclick="doTap(event)"><svg viewBox="0 0 100 100" style="width:140px;height:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path fill="#fff" d="M56 54v-.3c-.3 0-2.2.3-6 .3-3.1 0-5.3-.3-6-.3v.3c-11.2-.6-19.6-2.5-19.6-5 0-2.5 8.4-4.4 19.6-5v7.8c1 0 3.1.3 6 .3 3.4 0 5.3-.3 6-.3V44c11.2.6 19.6 2.5 19.6 5 0 2.5-8.4 4.4-19.6 5zm0-11v-6.8h16V25H28v11.2h16V43c-12.8.6-22.4 3.1-22.4 6.2s9.6 5.6 22.4 6.2V78h12V55.4c12.8-.6 22.4-3.1 22.4-6.2s-9.6-5.6-22.4-6.2z"/></svg></div>
-<div style="width:100%;max-width:340px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:#94a3b8">⚡ Энергия дня</span><span style="color:#4ade80;font-weight:800"><span id="tl">2000</span> / 2000</span></div><div class="bar" style="width:100%;height:8px"><div id="ef" class="fill" style="width:100%"></div></div></div>
+<div id="s-farm" class="scr" style="justify-content:space-between;align-items:center;text-align:center;padding-top:16px">
+<div><div style="font-size:18px;font-weight:900">Фарм 🚀</div><div style="font-size:12px;color:#5cd6b3;font-weight:800;margin-top:4px">Награда за тап: +$<span id="pwr">0.0001</span> • +1 XP за 3 тапа</div><div style="font-size:28px;font-weight:900;margin-top:8px">$ <span id="bal2">0.0000</span></div></div>
+<div class="usdt-3d" id="cbtn" onclick="doTap(event)"><svg viewBox="0 0 100 100" style="width:145px;height:145px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path fill="#fff" d="M56 54v-.3c-.3 0-2.2.3-6 .3-3.2 0-5.4-.3-6-.3v.3c-11.4-.6-20-2.5-20-5.1 0-2.5 8.6-4.4 20-5.1v7.9c1 0 3.2.3 6 .3 3.5 0 5.4-.3 6-.3v-7.9c11.4.6 20 2.5 20 5.1 0 2.5-8.6 4.4-20 5.1zm0-11.1v-7h16.2V25H27.8v10.9H44v7c-13 .6-22.8 3.2-22.8 6.4s9.8 5.7 22.8 6.4V78h12V55.7c13-.6 22.8-3.2 22.8-6.4s-9.8-5.7-22.8-6.4z"/></svg></div>
+<div style="width:100%;max-width:340px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px"><span>⚡ Энергия дня</span><span style="color:#fff;font-weight:800"><span id="tl">2000</span> / 2000</span></div><div class="bar" style="width:100%;height:8px"><div id="ef" class="fill" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div></div>
 </div>
 
 <div id="s-box" class="scr">
 <div class="sec-h"><span>🎒 Инвентарь монет (<span id="icnt">0</span>)</span><button id="bstb" class="tap-go" onclick="buyX2()">Купить ×2 (3 шт)</button></div>
 <div id="ilist" style="display:flex;flex-direction:column;gap:8px"></div>
 </div>
-<div id="s-wal" class="scr act">
-<div class="hdr">
-<div class="u-left"><div class="ava" id="ava">Z</div><div><div class="uname"><span id="uname">ZusPlayer</span><span class="v-chk">✓</span><span id="curEm" class="anim-st" onclick="go('acc')">🔥</span></div><div class="lg-row" id="bdg">👑 Iron League</div><div class="lvl-mini"><span>Lv. <b id="lvl" style="color:#fff">1</b></span><div class="bar"><div id="xpf" class="fill"></div></div><span><b id="lvl2">1</b>/50</span></div></div></div>
-<div class="bal-right"><div><div class="bal-num">$ <span id="bal">0.0000</span></div><div id="bst" style="display:none;font-size:10px;color:#facc15;font-weight:800">⚡ ×2: <span id="btm">05:00</span></div></div><div class="w-ico">👛</div></div>
+
+<div id="s-tasks" class="scr">
+<div class="a-card" style="padding:12px">
+<div style="font-size:13px;font-weight:800;color:#facc15">🎟 Активировать промокод</div>
+<div style="font-size:11px;color:#94a3b8;margin-bottom:6px">Введи код START100 и получи 5 Solana (SOL)</div>
+<div style="display:flex;gap:8px"><input id="promoInp" class="promo-inp" placeholder="ВВЕДИ КОД"><button class="tap-go" onclick="usePromo()">Ввод</button></div>
 </div>
 
-<div class="q-acts">
-<button class="q-btn" onclick="go('farm')"><span style="font-size:18px">🚀</span>Фарм</button>
-<button class="q-btn" onclick="go('box')"><span style="font-size:18px">🧰</span>Бокс</button>
-<button class="q-btn" onclick="buyX2()"><span style="font-size:18px">⚡</span>Буст ×2</button>
-<button class="q-btn" onclick="go('tasks')"><span style="font-size:18px">🎟</span>Промокод</button>
+<div class="sec-h"><span>📋 Официальные задания</span></div>
+<div class="a-card" style="flex-direction:row;justify-content:space-between;align-items:center;padding:12px">
+<div><b style="font-size:13px">📢 Подписаться на ТГК @zusstudio</b><div style="font-size:11px;color:#38bdf8">+$3.50 • +120 XP</div></div>
+<button id="subBtn" class="tap-go" onclick="doSub()">Перейти</button>
 </div>
 
-<div class="slider" onclick="nextSlide()">
-<img src="img/1.png" class="slide act"><img src="img/2.png" class="slide"><img src="img/3.png" class="slide"><img src="img/4.png" class="slide"><img src="img/5.png" class="slide">
-<div class="dots"><div class="dot act"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="a-card" style="padding:12px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b style="font-size:13px">👥 Пригласить друга (<span id="refCnt2">0</span>/3 в сутки)</b><div style="font-size:11px;color:#facc15">+$5.00 • +150 XP за каждого друга</div></div>
+<button class="tap-go" onclick="shareRef()">Переслать</button>
 </div>
-
-<div class="sec-h"><span>📊 Мои активы (живой курс)</span><span style="font-size:11px;color:#38bdf8" onclick="go('box')">Инвентарь ›</span></div>
-<div class="grid3" id="assets"></div>
-
-<div class="box-card">
-<div style="font-size:32px">🧰</div>
-<div style="flex:1"><div style="font-size:13px;font-weight:900">Крипто-Бокс</div><div style="font-size:10px;color:#cbd5e1">Выпадает от 1 до 5 монет!</div><div style="font-size:9px;color:#94a3b8;margin-top:2px">⚪ Обычные 🔵 Редкие 🟣 Эпик 🟡 Легенда</div></div>
-<button id="boxb" class="tap-go" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)" onclick="openBox()">Открыть</button>
-</div>
-
-<div class="bot-grid">
-<div class="mini-card" onclick="go('acc')"><div style="font-size:11px;color:#94a3b8">👑 Лига</div><div style="font-size:13px;font-weight:900;color:#38bdf8" id="lgCard">Iron League</div><div style="font-size:10px;color:#64748b" id="lgSub">(ур. 1 – 9) • 🐋</div></div>
-<div class="mini-card" onclick="go('tasks')"><div style="font-size:11px;color:#93c5fd">👥 Пригласи друзей (<span id="refCnt">0</span>/3)</div><div style="font-size:13px;font-weight:900;color:#facc15">+5.00 $ за друга</div><div style="font-size:10px;color:#64748b">Получить ссылку ›</div></div>
+<div class="ref-box"><span class="ref-txt" id="refLinkTxt"></span><button class="tap-go" style="padding:5px 10px;font-size:11px" onclick="copyRef()">Копия</button></div>
 </div>
 </div>
 
-<div id="s-farm" class="scr" style="justify-content:space-between;align-items:center;text-align:center;padding:16px">
-<div><div style="font-size:20px;font-weight:900">Фарм 🚀</div><div style="font-size:12px;color:#94a3b8;margin-top:4px">Награда за тап: <b style="color:#4ade80">+$ <span id="pwr">0.0001</span></b> • +1 XP за 3 тапа</div><div style="font-size:28px;font-weight:900;color:#facc15;margin-top:8px">$ <span id="balFarm">0.0000</span></div></div>
-<div class="usdt-3d" onclick="doTap(event)"><svg viewBox="0 0 100 100" style="width:140px;height:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path fill="#fff" d="M56 54v-.3c-.3 0-2.2.3-6 .3-3.1 0-5.3-.3-6-.3v.3c-11.2-.6-19.6-2.5-19.6-5 0-2.5 8.4-4.4 19.6-5v7.8c1 0 3.1.3 6 .3 3.4 0 5.3-.3 6-.3V44c11.2.6 19.6 2.5 19.6 5 0 2.5-8.4 4.4-19.6 5zm0-11v-6.8h16V25H28v11.2h16V43c-12.8.6-22.4 3.1-22.4 6.2s9.6 5.6 22.4 6.2V78h12V55.4c12.8-.6 22.4-3.1 22.4-6.2s-9.6-5.6-22.4-6.2z"/></svg></div>
-<div style="width:100%;max-width:340px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:#94a3b8">⚡ Энергия дня</span><span style="color:#4ade80;font-weight:800"><span id="tl">2000</span> / 2000</span></div><div class="bar" style="width:100%;height:8px"><div id="ef" class="fill" style="width:100%"></div></div></div>
+<div id="s-acc" class="scr">
+<div class="a-card" style="padding:12px"><div style="font-size:13px;font-weight:800;color:#e2e8f0">🎭 Анимированный эмодзи-статус</div><div style="font-size:11px;color:#94a3b8;margin-top:2px">Выбери значок — он обновится у ника и в статусе Telegram</div><div class="em-grid" id="emGrid"></div></div>
+<div class="a-card" style="padding:12px"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">✨ Витрина профиля (до 5 монет)</div><div id="show">Пусто</div></div>
+<div class="a-card" style="padding:12px;font-size:12px;color:#94a3b8;line-height:1.7"><b style="color:#fff">Лиги (1–50 ур.):</b> 🛡 1–9 Iron • 🥉 10–19 Bronze • 🥈 20–29 Silver • 🥇 30–39 Gold • 🐋 40–50 Whale</div>
 </div>
 
-<div id="s-box" class="scr">
-<div class="sec-h"><span>🎒 Инвентарь монет (<span id="icnt">0</span>)</span><button id="bstb" class="tap-go" onclick="buyX2()">Купить ×2 (3 шт)</button></div>
-<div id="ilist" style="display:flex;flex-direction:column;gap:8px"></div>
+<div class="nav">
+<button class="nb act" id="n-wal" onclick="go('wal')"><span style="font-size:18px">🏠</span>Кошелёк</button>
+<button class="nb" id="n-farm" onclick="go('farm')"><span style="font-size:18px">🚀</span>Фарм</button>
+<button class="nb" id="n-box" onclick="go('box')"><span style="font-size:18px">🧰</span>Бокс</button>
+<button class="nb" id="n-tasks" onclick="go('tasks')"><span style="font-size:18px">📋</span>Задания</button>
+<button class="nb" id="n-acc" onclick="go('acc')"><span style="font-size:18px">👤</span>Аккаунт</button>
 </div>
+<script>
+const tg=window.Telegram?.WebApp;let uid='guest';
+if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u){uid=u.id;uname.innerText=u.first_name;if(u.photo_url)ava.innerHTML=`<img src="${u.photo_url}" style="width:100%;height:100%;object-fit:cover">`;else ava.innerText=u.first_name.toUpperCase()}}
+const td=new Date().toDateString(),TM='https:'+'//'+'t'+'.me/';
+const REF_URL=TM+'zusgame?start=ref_'+uid;
+const CH_URL=TM+'zusstudio';
+refLinkTxt.innerText=REF_URL;
+const SVG={
+usdt:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M17.9 17.1v-.1c-.1 0-.7.1-1.9.1-1 0-1.7-.1-1.9-.1v.1c-3.6-.2-6.3-.8-6.3-1.6 0-.8 2.7-1.4 6.3-1.6v2.5c.3 0 1 .1 1.9.1 1.1 0 1.7-.1 1.9-.1v-2.5c3.6.2 6.3.8 6.3 1.6 0 .8-2.7 1.4-6.3 1.6zm0-3.5v-2.2h5.1V8H9v3.4h5.1v2.2c-4.1.2-7.2 1-7.2 2s3.1 1.8 7.2 2v7.2h3.8v-7.2c4.1-.2 7.2-1 7.2-2s-3.1-1.8-7.2-2z"/></svg>',
+not:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="M16 8L8 23h16L16 8zm0 4v11"/></svg>',
+ton:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0098EA"/><path fill="#fff" d="M21.6 10.5H10.4c-1.4 0-2.2 1.5-1.5 2.7l6.3 10.4c.4.6 1.2.6 1.6 0l6.3-10.4c.7-1.2-.1-2.7-1.5-2.7zm-6.4 10.1l-4.2-7c-.2-.3 0-.7.4-.7h3.8v7.7zm5.8-7l-4.2 7v-7.7h3.8c.4 0 .6.4.4.7z"/></svg>',
+sol:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#141414"/><path fill="#14F195" d="M9.5 20.5h11l2-2h-11l-2 2zm0-8.5l2-2h11l-2 2h-11zm13 4.2h-11l-2-2h11l2 2z"/></svg>',
+eth:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#fff" d="M16 6l-6 10 6 3.5 6-3.5L16 6zm0 15.2l-6-3.5L16 26l6-8.3-6 3.5z"/></svg>',
+btc:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#fff" d="M21.5 14.2c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.4-.1-.7-.2-1-.2v-.1l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 .1.1.1.2.1h-.2l-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.2.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .7l.9-3.6c1.1.3 4.6.8 4.1 2.9zm.5-5.4c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>'
+};
+let POOL=[{id:'usdt',cg:'tether',s:'USDT',n:'Tether',p:1.00,sp:1.00},{id:'not',cg:'notcoin',s:'NOT',n:'Notcoin',p:0.0021,sp:0.15},{id:'ton',cg:'the-open-network',s:'TON',n:'Toncoin',p:3.85,sp:2.50},{id:'sol',cg:'solana',s:'SOL',n:'Solana',p:168.50,sp:5.50},{id:'eth',cg:'ethereum',s:'ETH',n:'Ethereum',p:3120.00,sp:12.0},{id:'btc',cg:'bitcoin',s:'BTC',n:'Bitcoin',p:96400.00,sp:25.0}];
+fetch('https://coingecko.com').then(r=>r.json()).then(d=>{POOL.forEach(c=>{if(d[c.cg]?.usd)c.p=d[c.cg].usd});ui()}).catch(()=>{});
+const EMOJIS=[{e:'🔥',id:'5368324170671202286'},{e:'💎',id:'5371076681398755128'},{e:'🚀',id:'5445284980978621387'},{e:'👑',id:'5373001317042101552'},{e:'⚡',id:'5431449001532594346'},{e:'🐋',id:'5370869711888194012'},{e:'🪙',id:'5372981976804366741'},{e:'👾',id:'5373012449597335010'}];
+let st=JSON.parse(localStorage.getItem('z_clean1'))||{b:0,l:1,x:0,tc:0,t:2000,dt:td,bx:'',bu:0,inv:[],sh:[],sub:false,refs:0,refDt:td,promos:[],em:'🔥'};
+if(st.dt!==td){st.t=2000;st.dt=td}
+if(st.refDt!==td){st.refs=0;st.refDt=td}
+function lg(l){return l>=40?['Whale League','(ур. 40 – 50)']:l>=30?['Gold League','(ур. 30 – 39)']:l>=20?['Silver League','(ур. 20 – 29)']:l>=10?['Bronze League','(ур. 10 – 19)']:['Iron League','(ур. 1 – 9)']}
+function pwr(){let v=.0001+(st.l-1)*.0001;return Date.now()<st.bu?v*2:v}
+function xp(a){if(st.l>=50)return;st.x+=a;while(st.l<50&&st.x>=st.l*100){st.x-=st.l*100;st.l++}}
+let sl=0;function nextSlide(){const s=document.querySelectorAll('.slide'),d=document.querySelectorAll('.dot');s[sl].classList.remove('act');d[sl].classList.remove('act');sl=(sl+1)%s.length;s[sl].classList.add('act');d[sl].classList.add('act')}
+setInterval(nextSlide,4000);
+function setEmoji(e,cid){st.em=e;curEm.innerText=e;ui();rAcc();if(tg?.setEmojiStatus)try{tg.setEmojiStatus(cid)}catch(err){}}
+function fmtP(p){return p>=100?p.toLocaleString('en-US',{maximumFractionDigits:2}):p>=1?p.toFixed(2):p.toFixed(4)}
+function ui(){let [ln,ls]=lg(st.l),pw=pwr().toFixed(4);curEm.innerText=st.em;bal.innerText=st.b.toFixed(4);bal2.innerText=st.b.toFixed(4);pwr.innerText=pw;lvl.innerText=st.l;lvl2.innerText=st.l;tl.innerText=st.t;ef.style.width=(st.t/20)+'%';refCnt.innerText=st.refs;refCnt2.innerText=st.refs;bdg.innerText='👑 '+ln;lgCard.innerText=ln;lgSub.innerText=ls+' • 🐋';xpf.style.width=st.l>=50?'100%':`${st.x/st.l}%`;boxb.disabled=st.bx===td;boxb.innerText=st.bx===td?'Завтра':'Открыть';subBtn.disabled=st.sub;subBtn.innerText=st.sub?'Готово':'Перейти';assets.innerHTML=POOL.map(c=>{let cnt=st.inv.filter(i=>i.id===c.id).length;return`<div class="a-card"><div class="a-top"><div class="c-svg">${SVG[c.id]}</div><div><div style="font-size:11px;font-weight:900">${c.s}</div><div style="font-size:9px;color:#94a3b8">$${fmtP(c.p)}</div></div></div><div style="font-size:12px;font-weight:800;margin-top:2px">${cnt} шт.</div><div style="font-size:10px;color:#38bdf8">≈ $${(cnt*c.sp).toFixed(2)}</div></div>`}).join('');localStorage.setItem('z_clean1',JSON.stringify(st))}
+setInterval(()=>{let m=st.bu-Date.now();bst.style.display=m>0?'block':'none';if(m>0)btm.innerText=`${String(Math.floor(m/60000)).padStart(2,'0')}:${String(Math.floor((m%60000)/1000)).padStart(2,'0')}`},500);
+function doTap(e){if(st.t<=0)return;const g=pwr();st.t--;st.tc++;st.b=+(st.b+g).toFixed(5);if(st.tc%3===0)xp(1);if(tg?.HapticFeedback)tg.HapticFeedback.impactOccurred('light');const f=document.createElement('div');f.className='flt';f.innerText='+'+g.toFixed(4);f.style.left=(e.clientX||180)+'px';f.style.top=(e.clientY||350)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),700);ui()}
+function doSub(){if(tg?.openTelegramLink)tg.openTelegramLink(CH_URL);else window.open(CH_URL,'_blank');if(!st.sub){st.sub=true;st.b=+(st.b+3.5).toFixed(4);xp(120);ui()}}
+function copyRef(){navigator.clipboard?.writeText(REF_URL);alert('✅ Ссылка скопирована! Отправь её другу (максимум 3 друга в сутки).')}
+function shareRef(){const txt=encodeURIComponent('Залетай в Zus Game! Лутай крипту на заданиях и открывай ежедневные боксы 🪙');const u=TM+'share/url?url='+encodeURIComponent(REF_URL)+'&text='+txt;if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
+function usePromo(){const code=promoInp.value.trim().toUpperCase();if(!code)return;if(st.promos.includes(code))return alert('Ты уже активировал этот промокод!');if(code==='START100'){st.promos.push(code);const sol=POOL.find(x=>x.id==='sol');for(let i=0;i<5;i++)st.inv.push({...sol,u:Date.now()+Math.random()});promoInp.value='';ui();alert('🎉 Промокод START100 активирован! Тебе начислено 5 Solana (SOL)!')}else{alert('❌ Неверный или истёкший промокод')}}
+function openBox(){if(st.bx===td)return;let c=Math.floor(Math.random()*5)+1,a=[];for(let i=0;i<c;i++){let x=POOL[Math.floor(Math.random()*POOL.length)];st.inv.push({...x,u:Date.now()+Math.random()});a.push(x.s)}st.bx=td;xp(40);ui();rBox();alert(`🎁 Выпало ${c} шт:\n`+a.join(', '))}
+function sell(u){let i=st.inv.findIndex(c=>c.u===u);if(i<0)return;st.b=+(st.b+st.inv[i].sp).toFixed(4);st.inv.splice(i,1);st.sh=st.sh.filter(x=>x!==u);ui();rBox()}
+function pin(u){st.sh.includes(u)?st.sh=st.sh.filter(x=>x!==u):st.sh.length<5&&st.sh.push(u);ui();rBox()}
+function buyX2(){if(st.inv.length<3)return alert('Нужно 3 монеты из бокса!');for(let i=0;i<3;i++){let r=st.inv.shift();st.sh=st.sh.filter(x=>x!==r.u)}st.bu=Math.max(Date.now(),st.bu)+3e5;ui();rBox()}
+function rBox(){bstb.disabled=st.inv.length<3;icnt.innerText=st.inv.length;ilist.innerHTML=st.inv.length?st.inv.map(c=>`<div class="a-card" style="flex-direction:row;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:8px"><div class="c-svg">${SVG[c.id]}</div><div><b>${c.n} (${c.s})</b><div style="font-size:11px;color:#94a3b8">Продажа: $${c.sp.toFixed(2)}</div></div></div><div style="display:flex;gap:6px"><button class="tap-go" style="background:#334155" onclick="pin(${c.u})">${st.sh.includes(c.u)?'Убрать':'В профиль'}</button><button class="tap-go" onclick="sell(${c.u})">Продать</button></div></div>`).join(''):'<div style="font-size:12px;color:#64748b">Инвентарь пуст — открой Крипто-Бокс!</div>'}
+function rAcc(){emGrid.innerHTML=EMOJIS.map(x=>`<div class="em-btn ${st.em===x.e?'sel':''}" onclick="setEmoji('${x.e}','${x.id}')"><span class="anim-st">${x.e}</span></div>`).join('');let p=st.inv.filter(c=>st.sh.includes(c.u));show.innerHTML=p.length?p.map(c=>`<span style="background:#2563eb;padding:3px 9px;border-radius:99px;font-size:11px;margin-right:4px">${c.s}</span>`).join(''):'Закрепи монеты во вкладке Бокс'}
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));document.getElementById('s-'+id).classList.add('act');document.getElementById('n-'+id).classList.add('act');if(id==='box')rBox();if(id==='acc')rAcc()}
+ui();
+</script></body></html>
